@@ -18,11 +18,18 @@ UI automation for [saucedemo.com](https://www.saucedemo.com/) and API automation
 
 ```
 saucedemo-automation/
+├── .gitignore
 ├── package.json
+├── package-lock.json
 ├── README.md
 ├── postman/
 │   ├── Assignment-on-module-15.postman_collection.json
 │   └── Reqres.postman_environment.json
+├── reports/                                  (generated after running tests)
+│   ├── api-report.html
+│   ├── ui-report.html
+│   ├── ui-report.json
+│   └── assets/                               (CSS/fonts for the HTML report)
 └── tests/
     ├── driver.js
     ├── testData.js
