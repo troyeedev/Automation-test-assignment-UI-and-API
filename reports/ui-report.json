@@ -1,0 +1,297 @@
+{
+  "stats": {
+    "suites": 3,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-05-15T12:41:36.148Z",
+    "end": "2026-05-15T12:42:53.244Z",
+    "duration": 77096,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "84e77a1e-1f38-4d0c-92a6-419a5aaf34c9",
+      "title": "",
+      "fullFile": "",
+      "file": "",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "c852c397-c600-4554-a5ab-95060bb7ce4e",
+          "title": "Q1 - Login with locked_out_user and verify error message",
+          "fullFile": "C:\\Users\\mynod\\Desktop\\softProjects\\automationtask\\saucedemo-automation\\tests\\specs\\q1.lockedUser.test.js",
+          "file": "\\tests\\specs\\q1.lockedUser.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Q1 - Login with locked_out_user and verify error message\"",
+              "fullTitle": "Q1 - Login with locked_out_user and verify error message \"before all\" hook in \"Q1 - Login with locked_out_user and verify error message\"",
+              "timedOut": false,
+              "duration": 1139,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await buildDriver();\nloginPage = new LoginPage(driver);",
+              "err": {},
+              "uuid": "44727c74-b542-46fd-b779-a55d1fc5e2bb",
+              "parentUUID": "c852c397-c600-4554-a5ab-95060bb7ce4e",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Q1 - Login with locked_out_user and verify error message\"",
+              "fullTitle": "Q1 - Login with locked_out_user and verify error message \"after all\" hook in \"Q1 - Login with locked_out_user and verify error message\"",
+              "timedOut": false,
+              "duration": 156,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) await driver.quit();",
+              "err": {},
+              "uuid": "be8b70b7-e7db-4dee-acb1-14482dde663b",
+              "parentUUID": "c852c397-c600-4554-a5ab-95060bb7ce4e",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "should show the locked-out error message",
+              "fullTitle": "Q1 - Login with locked_out_user and verify error message should show the locked-out error message",
+              "timedOut": false,
+              "duration": 1772,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await loginPage.open();\nawait loginPage.login(data.users.locked, data.password);\nconst errorText = await loginPage.getErrorMessage();\nconsole.log('   Actual error:', errorText);\nexpect(errorText).to.equal(data.lockedOutError);",
+              "err": {},
+              "uuid": "3906aadc-6e56-4cf3-8797-8ceea3df6aa0",
+              "parentUUID": "c852c397-c600-4554-a5ab-95060bb7ce4e",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "3906aadc-6e56-4cf3-8797-8ceea3df6aa0"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1772,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 180000
+        },
+        {
+          "uuid": "5572f32b-f0f2-46ce-93e5-78c203443409",
+          "title": "Q2 - Standard user complete purchase journey",
+          "fullFile": "C:\\Users\\mynod\\Desktop\\softProjects\\automationtask\\saucedemo-automation\\tests\\specs\\q2.standardUser.test.js",
+          "file": "\\tests\\specs\\q2.standardUser.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Q2 - Standard user complete purchase journey\"",
+              "fullTitle": "Q2 - Standard user complete purchase journey \"before all\" hook in \"Q2 - Standard user complete purchase journey\"",
+              "timedOut": false,
+              "duration": 1101,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await buildDriver();\nloginPage = new LoginPage(driver);\ninventory = new InventoryPage(driver);\ncart = new CartPage(driver);\ncheckout = new CheckoutPage(driver);",
+              "err": {},
+              "uuid": "e67a9c07-e07d-4d24-84da-1a0405d2da31",
+              "parentUUID": "5572f32b-f0f2-46ce-93e5-78c203443409",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Q2 - Standard user complete purchase journey\"",
+              "fullTitle": "Q2 - Standard user complete purchase journey \"after all\" hook in \"Q2 - Standard user complete purchase journey\"",
+              "timedOut": false,
+              "duration": 330,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) await driver.quit();",
+              "err": {},
+              "uuid": "4588d30a-b133-4047-b5ab-29fdec6b46e7",
+              "parentUUID": "5572f32b-f0f2-46ce-93e5-78c203443409",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "should login, reset app state, buy 3 items, finish purchase and logout",
+              "fullTitle": "Q2 - Standard user complete purchase journey should login, reset app state, buy 3 items, finish purchase and logout",
+              "timedOut": false,
+              "duration": 20720,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Step 1: Login\n        await loginPage.open();\n        await loginPage.login(data.users.standard, data.password);\n        expect(await inventory.isLoaded()).to.be.true;\n        // Step 2: Reset App State from hamburger menu\n        await inventory.resetAppState();\n        expect(await inventory.getCartCount()).to.equal(0);\n        // Step 3: Add three products to the cart\n        for (const product of productsToBuy) {\n            await inventory.addProductByName(product);\n        }\n        expect(await inventory.getCartCount()).to.equal(3);\n        // Step 4: Go to cart and start checkout\n        await inventory.goToCart();\n        const cartItems = await cart.getItemNames();\n        expect(cartItems).to.have.lengthOf(3);\n        await cart.proceedToCheckout();\n        // Fill the customer info form\n        await checkout.fillInfoAndContinue(\n            data.checkoutInfo.firstName,\n            data.checkoutInfo.lastName,\n            data.checkoutInfo.zipCode\n        );\n        // Step 5: Verify product names on the FINAL checkout page (Overview)\n        const overviewNames = await checkout.getProductNames();\n        for (const product of productsToBuy) {\n            expect(overviewNames).to.include(product, `${product} missing from overview`);\n        }\n        // Step 6: Verify total = item total + tax\n        const itemTotal = await checkout.getItemTotal();\n        const tax = await checkout.getTax();\n        const total = await checkout.getTotal();\n        console.log(`   Item total: $${itemTotal}, Tax: $${tax}, Total: $${total}`);\n        // Compare with 2 decimal tolerance\n        expect((itemTotal + tax).toFixed(2)).to.equal(total.toFixed(2));\n        // Step 7: Finish the purchase\n        await checkout.finish();\n        const successMsg = await checkout.getSuccessMessage();\n        expect(successMsg).to.equal(data.successMessage);\n        // Step 8: Go back to inventory, reset state again, then logout\n        await checkout.goBackHome();\n        await inventory.resetAppState();\n        expect(await inventory.getCartCount()).to.equal(0);\n        await inventory.logout();\n        // Confirm we're back at the login URL\n        const currentUrl = await driver.getCurrentUrl();\n        expect(currentUrl).to.match(/saucedemo\\.com\\/?$/);",
+              "err": {},
+              "uuid": "e7c313b7-7b82-4fa5-9f3f-42bd7e356ab7",
+              "parentUUID": "5572f32b-f0f2-46ce-93e5-78c203443409",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "e7c313b7-7b82-4fa5-9f3f-42bd7e356ab7"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 20720,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 180000
+        },
+        {
+          "uuid": "b5094bf7-50c8-4349-bd27-1df6818cf413",
+          "title": "Q3 - performance_glitch_user purchase with Z-A sort",
+          "fullFile": "C:\\Users\\mynod\\Desktop\\softProjects\\automationtask\\saucedemo-automation\\tests\\specs\\q3.performanceUser.test.js",
+          "file": "\\tests\\specs\\q3.performanceUser.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Q3 - performance_glitch_user purchase with Z-A sort\"",
+              "fullTitle": "Q3 - performance_glitch_user purchase with Z-A sort \"before all\" hook in \"Q3 - performance_glitch_user purchase with Z-A sort\"",
+              "timedOut": false,
+              "duration": 1753,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await buildDriver();\nloginPage = new LoginPage(driver);\ninventory = new InventoryPage(driver);\ncart = new CartPage(driver);\ncheckout = new CheckoutPage(driver);",
+              "err": {},
+              "uuid": "a3aa7191-8137-46b3-b0b0-3689eb0f9e1c",
+              "parentUUID": "b5094bf7-50c8-4349-bd27-1df6818cf413",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Q3 - performance_glitch_user purchase with Z-A sort\"",
+              "fullTitle": "Q3 - performance_glitch_user purchase with Z-A sort \"after all\" hook in \"Q3 - performance_glitch_user purchase with Z-A sort\"",
+              "timedOut": false,
+              "duration": 299,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) await driver.quit();",
+              "err": {},
+              "uuid": "f65d5d27-8436-4f9e-83f2-864e4638f8be",
+              "parentUUID": "b5094bf7-50c8-4349-bd27-1df6818cf413",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "should login, reset, sort Z-A, buy first product, complete purchase and logout",
+              "fullTitle": "Q3 - performance_glitch_user purchase with Z-A sort should login, reset, sort Z-A, buy first product, complete purchase and logout",
+              "timedOut": false,
+              "duration": 49808,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Step 1: Login (this user has intentional slow page loads)\n        await loginPage.open();\n        await loginPage.login(data.users.performance, data.password);\n        expect(await inventory.isLoaded()).to.be.true;\n        // Step 2: Reset App State\n        await inventory.resetAppState();\n        expect(await inventory.getCartCount()).to.equal(0);\n        // Step 3: Sort by Name (Z to A)\n        await inventory.sortBy('Name (Z to A)');\n        // Step 4: Add the first product (whatever appears first after Z-A sort)\n        const firstProduct = await inventory.addFirstProduct();\n        console.log(`   First product after Z-A sort: ${firstProduct}`);\n        expect(await inventory.getCartCount()).to.equal(1);\n        // Step 5: Go to cart -> checkout\n        await inventory.goToCart();\n        const cartItems = await cart.getItemNames();\n        expect(cartItems).to.have.lengthOf(1);\n        expect(cartItems[0]).to.equal(firstProduct);\n        await cart.proceedToCheckout();\n        await checkout.fillInfoAndContinue(\n            data.checkoutInfo.firstName,\n            data.checkoutInfo.lastName,\n            data.checkoutInfo.zipCode\n        );\n        // Step 6: Verify all products' names (just the one in this case)\n        const overviewNames = await checkout.getProductNames();\n        expect(overviewNames).to.have.lengthOf(1);\n        expect(overviewNames[0]).to.equal(firstProduct);\n        // Step 7: Verify total price math\n        const itemTotal = await checkout.getItemTotal();\n        const tax = await checkout.getTax();\n        const total = await checkout.getTotal();\n        console.log(`   Item total: $${itemTotal}, Tax: $${tax}, Total: $${total}`);\n        expect((itemTotal + tax).toFixed(2)).to.equal(total.toFixed(2));\n        // Step 8: Finish purchase\n        await checkout.finish();\n        const successMsg = await checkout.getSuccessMessage();\n        expect(successMsg).to.equal(data.successMessage);\n        // Step 9: Reset app state again and logout\n        await checkout.goBackHome();\n        await inventory.resetAppState();\n        expect(await inventory.getCartCount()).to.equal(0);\n        await inventory.logout();\n        const currentUrl = await driver.getCurrentUrl();\n        expect(currentUrl).to.match(/saucedemo\\.com\\/?$/);",
+              "err": {},
+              "uuid": "dfcad0f3-5753-478c-b582-e81c349360c9",
+              "parentUUID": "b5094bf7-50c8-4349-bd27-1df6818cf413",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "dfcad0f3-5753-478c-b582-e81c349360c9"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 49808,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 180000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 180000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "10.8.2"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": true,
+        "reportFilename": "ui-report",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "reports",
+        "reportFilename": "ui-report",
+        "quiet": "true",
+        "overwrite": "true"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

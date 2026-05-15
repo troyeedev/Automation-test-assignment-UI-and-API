@@ -1,0 +1,557 @@
+{
+  "info": {
+    "_postman_id": "7f373124-d1ed-46b4-bc51-86ec9c234811",
+    "name": "Assignment on module 15",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51290129"
+  },
+  "item": [
+    {
+      "name": "Q3 - Register (for token capture)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Register successful\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "let registerData = pm.response.json();",
+              "pm.environment.set(\"registerToken\", registerData.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "free_user_3DXycg5ekOdhy2cAVEFSnJ7aI1h",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"eve.holt@reqres.in\",\n  \"password\": \"pistol\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://reqres.in/api/register",
+          "protocol": "https",
+          "host": ["reqres", "in"],
+          "path": ["api", "register"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Q3 - Login (capture authToken)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Login successful - status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "let response = pm.response.json();",
+              "pm.environment.set(\"authToken\", response.token);",
+              "",
+              "pm.test(\"Token captured\", function () {",
+              "    pm.expect(response.token).to.not.be.undefined;",
+              "    pm.expect(response.token).to.be.a('string').and.not.empty;",
+              "});",
+              "",
+              "// Save email used for login - will be reused in Q8 bad request tests",
+              "pm.environment.set(\"loginEmail\", \"eve.holt@reqres.in\");"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "free_user_3DXycg5ekOdhy2cAVEFSnJ7aI1h",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"eve.holt@reqres.in\",\n    \"password\": \"pistol\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://reqres.in/api/login",
+          "protocol": "https",
+          "host": ["reqres", "in"],
+          "path": ["api", "login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Q4 - GET user by userId (verify name & email)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "let jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Verify first name matches\", function () {",
+              "    pm.expect(jsonData.data.first_name).to.eql(\"Janet\");",
+              "});",
+              "",
+              "pm.test(\"Verify last name matches\", function () {",
+              "    pm.expect(jsonData.data.last_name).to.eql(\"Weaver\");",
+              "});",
+              "",
+              "pm.test(\"Verify email matches\", function () {",
+              "    pm.expect(jsonData.data.email).to.eql(\"janet.weaver@reqres.in\");",
+              "});",
+              "",
+              "// Save user id for later bad-request use",
+              "pm.environment.set(\"verifiedUserId\", jsonData.data.id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "free_user_3DXycg5ekOdhy2cAVEFSnJ7aI1h",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://reqres.in/api/users/2",
+          "protocol": "https",
+          "host": ["reqres", "in"],
+          "path": ["api", "users", "2"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Q5 - PUT update profile (verify updatedAt)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "let jsonData = pm.response.json();",
+              "",
+              "pm.test(\"updatedAt timestamp exists\", function () {",
+              "    pm.expect(jsonData.updatedAt).to.not.be.undefined;",
+              "});",
+              "",
+              "pm.test(\"updatedAt is a recent valid timestamp\", function () {",
+              "    let updatedTime = new Date(jsonData.updatedAt);",
+              "    pm.expect(updatedTime.toString()).to.not.eql(\"Invalid Date\");",
+              "    let secondsAgo = (new Date() - updatedTime) / 1000;",
+              "    pm.expect(secondsAgo).to.be.below(60);",
+              "});",
+              "",
+              "pm.test(\"Name and job were updated in response\", function () {",
+              "    pm.expect(jsonData.name).to.eql(\"Troyee\");",
+              "    pm.expect(jsonData.job).to.eql(\"SQA Engineer\");",
+              "});",
+              "",
+              "// Save updated values for Q6 comparison",
+              "pm.environment.set(\"previousName\", jsonData.name);",
+              "pm.environment.set(\"previousJob\", jsonData.job);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "free_user_3DXycg5ekOdhy2cAVEFSnJ7aI1h",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n   \"name\": \"Troyee\",\n   \"job\": \"SQA Engineer\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://reqres.in/api/users/2",
+          "protocol": "https",
+          "host": ["reqres", "in"],
+          "path": ["api", "users", "2"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Q6 - PATCH single field (only job changes)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "let jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Only the job field is present in response\", function () {",
+              "    pm.expect(jsonData.job).to.eql(\"Senior QA Engineer\");",
+              "    // PATCH body only sent 'job', so 'name' should not appear in response",
+              "    pm.expect(jsonData.name).to.be.undefined;",
+              "});",
+              "",
+              "pm.test(\"updatedAt exists for PATCH response\", function () {",
+              "    pm.expect(jsonData.updatedAt).to.not.be.undefined;",
+              "});",
+              "",
+              "pm.test(\"Job value differs from previous PUT value\", function () {",
+              "    let previousJob = pm.environment.get(\"previousJob\");",
+              "    pm.expect(jsonData.job).to.not.eql(previousJob);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "free_user_3DXycg5ekOdhy2cAVEFSnJ7aI1h",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n   \"job\": \"Senior QA Engineer\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://reqres.in/api/users/2",
+          "protocol": "https",
+          "host": ["reqres", "in"],
+          "path": ["api", "users", "2"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Q8.1 - Bad request: login with missing password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 4xx\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 401, 403, 404]);",
+              "});",
+              "",
+              "let jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Error message about password exists\", function () {",
+              "    pm.expect(jsonData.error).to.not.be.undefined;",
+              "    pm.expect(jsonData.error.toLowerCase()).to.include(\"password\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "free_user_3DXycg5ekOdhy2cAVEFSnJ7aI1h",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n   \"email\": \"{{loginEmail}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://reqres.in/api/login",
+          "protocol": "https",
+          "host": ["reqres", "in"],
+          "path": ["api", "login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Q8.2 - Bad request: login with missing email",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 4xx\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 401, 403, 404]);",
+              "});",
+              "",
+              "let jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Error message exists\", function () {",
+              "    pm.expect(jsonData.error).to.not.be.undefined;",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "free_user_3DXycg5ekOdhy2cAVEFSnJ7aI1h",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n   \"password\": \"pistol\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://reqres.in/api/login",
+          "protocol": "https",
+          "host": ["reqres", "in"],
+          "path": ["api", "login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Q8.3 - Bad request: login with invalid email format",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 4xx\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 401, 403, 404]);",
+              "});",
+              "",
+              "let jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Error message exists\", function () {",
+              "    pm.expect(jsonData.error).to.not.be.undefined;",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "free_user_3DXycg5ekOdhy2cAVEFSnJ7aI1h",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n   \"email\": \"troyee@dev\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://reqres.in/api/login",
+          "protocol": "https",
+          "host": ["reqres", "in"],
+          "path": ["api", "login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Q8.4 - Bad request: GET non-existent user (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "free_user_3DXycg5ekOdhy2cAVEFSnJ7aI1h",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://reqres.in/api/users/9999",
+          "protocol": "https",
+          "host": ["reqres", "in"],
+          "path": ["api", "users", "9999"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Q8.5 - Bad request: Register with unknown email",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 4xx\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 401, 403, 404]);",
+              "});",
+              "",
+              "let jsonData = pm.response.json();",
+              "",
+              "pm.test(\"Error message exists\", function () {",
+              "    pm.expect(jsonData.error).to.not.be.undefined;",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "free_user_3DXycg5ekOdhy2cAVEFSnJ7aI1h",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n   \"email\": \"random_unknown_user@nowhere.invalid\",\n   \"password\": \"something\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://reqres.in/api/register",
+          "protocol": "https",
+          "host": ["reqres", "in"],
+          "path": ["api", "register"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
